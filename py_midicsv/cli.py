@@ -31,8 +31,7 @@ def midicsv(usage, nostrict, verbose, input_file, output_file):
     Some arguments are kept for backwards-compatibility with the original midicsv tooling.
     These are marked as NOOP in this command line interface.
     """
-    csv_data = midi_to_csv(input_file, not nostrict)
-    output_file.writelines(csv_data)
+    pass
 
 
 @click.command()
@@ -55,6 +54,4 @@ def csvmidi(usage, nostrict, verbose, strict_csv, no_compress, input_file, outpu
     Some arguments are kept for backwards-compatibility with the original csvmidi tooling.
     These are marked as NOOP in this command line interface.
     """
-    midi_data = csv_to_midi(input_file, not nostrict)
-    writer = FileWriter(output_file)
-    writer.write(midi_data)
+    pass

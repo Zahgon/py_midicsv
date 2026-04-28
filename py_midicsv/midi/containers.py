@@ -15,14 +15,10 @@ class Pattern(list):
         return f"midi.Pattern(format={self.format!r}, resolution={self.resolution!r}, tracks=\\\n{pformat(list(self))})"
 
     def make_ticks_abs(self):
-        self.tick_relative = False
-        for track in self:
-            track.make_ticks_abs()
+        pass
 
     def make_ticks_rel(self):
-        self.tick_relative = True
-        for track in self:
-            track.make_ticks_rel()
+        pass
 
     def __getitem__(self, item):
         if isinstance(item, slice):
@@ -47,20 +43,10 @@ class Track(list):
         super().__init__(events or [])
 
     def make_ticks_abs(self):
-        if self.tick_relative:
-            self.tick_relative = False
-            running_tick = 0
-            for event in self:
-                event.tick += running_tick
-                running_tick = event.tick
+        pass
 
     def make_ticks_rel(self):
-        if not self.tick_relative:
-            self.tick_relative = True
-            running_tick = 0
-            for event in self:
-                event.tick -= running_tick
-                running_tick += event.tick
+        pass
 
     def __getitem__(self, item):
         if isinstance(item, slice):
